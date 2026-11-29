@@ -1458,7 +1458,7 @@ function kidPanes(){const kid=KIDY(),segL={'sec-love':['연애','친구'],'sec-s
  if(S)S.innerHTML=wh(IMG.fortune.kids,'가족운','가족 안에서 어떤 모습으로 자랄까요?')+co(`가족 안에서 · ${wlT} ${TGX[wlT][0]}`,KIDH[wlT])+note;
  if(K)K.innerHTML=wh(IMG.fortune.job,'재능운','어떤 재능이 자라날까요?')+co(`가장 큰 재능 · ${T[0]}`,T[1])+co('해 보면 좋은 활동',T[2])+(yE?co(`힘이 되는 환경 · ${yE} 기운`,{'목':'자연과 식물, 책이 가까운 환경에서 마음이 편해져요.','화':'밝고 활기찬 분위기, 칭찬과 응원이 힘이 돼요.','토':'규칙적인 하루와 안정된 집 분위기가 힘이 돼요.','금':'정리된 공간과 분명한 약속이 힘이 돼요.','수':'조용히 생각할 시간과 물놀이·산책이 힘이 돼요.'}[yE]):'')+note}
 function renderExtra(birth,clock,unk,ps){const sex=$('input[name=sex]:checked')?.value||'';current.me={ds:ps[2][0],il:ps[2][1],ps,sex,by:+String(birth).slice(0,4)};setTimeout(()=>{try{renderPro(ps,unk)}catch(e){console.error(e)}},0);
- const now=new Date();$('#today').innerHTML=dayCard(current.me,now,`오늘 ${now.getMonth()+1}월 ${now.getDate()}일`)+`<button type="button" class="golink" data-go="sec-cal">${TK('이번 달 좋은 날 보기','See good days this month')}</button>`;
+ const now=new Date();$('#today').innerHTML=dayCard(current.me,now,`오늘 ${now.getMonth()+1}월 ${now.getDate()}일`);
  nyYear=null;renderNewYear(); renderYear(birth,clock,sex);calCur=null;renderCal();
  const me=E[(stemE[ps[2][0]]+2)%5],[col,why,dir,act]=MONEYTIP[me];$('#money').insertAdjacentHTML('beforeend',`<div class="mtip"><b class="mtitle">재물운 트이는 팁 · ${me} 기운</b><ul><li><b>행운 소품</b>${col}</li><li><b>돈이 들어오는 길</b>${why}</li><li><b>행운의 방향</b>${dir}</li><li><b>이렇게 해 보세요</b>${act}</li><li><b>재물 좋은 날</b>달력에서 금색 점이 찍힌 날에 저축 시작, 중요한 결제를 해 보세요. <button type="button" class="golink" data-go="sec-cal">달력 보기</button></li></ul></div>`);
 

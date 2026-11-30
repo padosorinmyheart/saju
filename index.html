@@ -2143,13 +2143,13 @@ function compat(e){e.preventDefault();if(!current||!current.chart){$('#cerror').
  let y=+yy,m=+mm,d=+dd;if($('#ccal-l').checked){const R=lunarToSolar(y,m,d,$('#cleap').checked);if(R.err){$('#cerror').textContent=R.err;return}({y,m,d}=R)}else if(new Date(y,m-1,d).getDate()!==d){$('#cerror').textContent='날짜를 다시 확인해 주세요.';return}
  $('#cerror').textContent='';const cpl=$('#cplace')?$('#cplace').value:'',B=chartOf(calc(`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,unk?'12:00':clock,...(unk?[127.5,null]:placeOf(cpl))).ps,unk),A=current.chart;
  let score=60;const items=[];const a=A.ds,b=B.ds,ea=stemE[a],eb=stemE[b];const hk=HAP[`${Math.min(a,b)}-${Math.max(a,b)}`];
- const nA=`나(${stems[a]}${E[ea]})`,nB=`${nm}(${stems[b]}${E[eb]})`,pa=(e,x,y)=>hasB(E[e])?x:y;
+ const nA=`나(${stems[a]}${E[ea]})`,nB=`${nm}(${stems[b]}${E[eb]})`,pa=(e,x,y)=>hasB(E[e])?x:y,pA=(x,y)=>y,pB=(x,y)=>hasB(nm)?x:y;
  if(hk){score+=15;items.push(['본캐끼리 · 천간합',`${hk}이에요. 서로를 끌어당기는 짝이라 처음 만나도 묘하게 편안하고, 함께 있으면 새로운 기운이 생겨요.`,'good'])}
  else if(ea===eb){score+=5;items.push(['본캐끼리 · 같은 오행','말하지 않아도 통하는 친구 같은 사이예요. 비슷한 만큼 고집이 부딪힐 때는 한 발씩 양보해 보세요.','good'])}
- else if((ea+1)%5===eb){score+=8;items.push(['본캐끼리 · 상생',`${nA}${pa(ea,'이','가')} ${nB}${pa(eb,'을','를')} 살려 주는 관계예요. 내가 챙겨 주면 상대가 그 덕에 활짝 피어나요.`,'good'])}
- else if((eb+1)%5===ea){score+=8;items.push(['본캐끼리 · 상생',`${nB}${pa(eb,'이','가')} ${nA}${pa(ea,'을','를')} 살려 주는 관계예요. 상대 곁에 있으면 내가 힘을 얻어요.`,'good'])}
- else if((ea+2)%5===eb){score-=4;items.push(['본캐끼리 · 상극',`${nA}${pa(ea,'이','가')} ${nB}${pa(eb,'을','를')} 다스리는 관계예요. 서로 자극이 되고 배울 점이 많지만, 주도권 다툼은 조심해요.`,'mid'])}
- else{score-=4;items.push(['본캐끼리 · 상극',`${nB}${pa(eb,'이','가')} ${nA}${pa(ea,'을','를')} 다스리는 관계예요. 상대가 나를 단단하게 다듬어 주지만, 가끔은 숨 쉴 틈이 필요해요.`,'mid'])}
+ else if((ea+1)%5===eb){score+=8;items.push(['본캐끼리 · 상생',`${nA}${pA('이','가')} ${nB}${pB('을','를')} 살려 주는 관계예요. 내가 챙겨 주면 상대가 그 덕에 활짝 피어나요.`,'good'])}
+ else if((eb+1)%5===ea){score+=8;items.push(['본캐끼리 · 상생',`${nB}${pB('이','가')} ${nA}${pA('을','를')} 살려 주는 관계예요. 상대 곁에 있으면 내가 힘을 얻어요.`,'good'])}
+ else if((ea+2)%5===eb){score-=4;items.push(['본캐끼리 · 상극',`${nA}${pA('이','가')} ${nB}${pB('을','를')} 다스리는 관계예요. 서로 자극이 되고 배울 점이 많지만, 주도권 다툼은 조심해요.`,'mid'])}
+ else{score-=4;items.push(['본캐끼리 · 상극',`${nB}${pB('이','가')} ${nA}${pA('을','를')} 다스리는 관계예요. 상대가 나를 단단하게 다듬어 주지만, 가끔은 숨 쉴 틈이 필요해요.`,'mid'])}
  const r1=brRel(A.ps[2][1],B.ps[2][1]);const T1={yukhap:[12,'찐친캐끼리 · 육합','일상의 손발이 척척 맞는 사이예요. 같이 밥 먹고 수다 떠는 평범한 시간이 제일 잘 맞아요.','good'],samhap:[8,'찐친캐끼리 · 삼합','같은 목표를 향해 힘을 모으는 사이예요. 함께 무언가를 해낼 때 케미가 폭발해요.','good'],same:[6,'찐친캐끼리 · 같은 글자','서로를 거울처럼 이해해요. 내 모습을 보는 듯해서 편하고, 그래서 더 솔직해야 해요.','good'],chung:[-10,'찐친캐끼리 · 충','생활 방식이 정반대라 부딪힐 수 있어요. 대신 서로에게 없는 걸 채워 주는, 자극이 되는 사이예요.','mid'],none:[0,'찐친캐끼리 · 담백','서로 크게 끌리지도 부딪히지도 않는 담백한 사이예요. 처음엔 데면데면해도 같이 보낸 시간만큼 편해져요.','mid']}[r1];score+=T1[0];items.push(T1.slice(1));
  const r2=brRel(A.ps[0][1],B.ps[0][1]),aA=ANIMAL[A.ps[0][1]],aB=ANIMAL[B.ps[0][1]];const T2={yukhap:[5,'띠 궁합 · 육합',`${aA}띠와 ${aB}띠는 서로 보완하는 짝꿍 띠예요.`,'good'],samhap:[5,'띠 궁합 · 삼합',`${aA}띠와 ${aB}띠는 같은 무리에 속한 삼합 띠예요. 뜻이 잘 맞아요.`,'good'],same:[3,'띠 궁합 · 같은 띠',`둘 다 ${aA}띠예요. 비슷한 시대 감각을 공유해요.`,'good'],chung:[-5,'띠 궁합 · 충',`${aA}띠와 ${aB}띠는 마주 보는 띠예요. 다르기 때문에 배울 게 많아요.`,'mid'],none:[0,'띠 궁합 · 보통',`${aA}띠와 ${aB}띠는 서로 부딪힐 일이 적은 편안한 사이예요.`,'mid']}[r2];score+=T2[0];T2[2]=`<span class="zpair"><img src="${IMG.zod[A.ps[0][1]]}" alt="${aA}"><img src="${IMG.zod[B.ps[0][1]]}" alt="${aB}"></span>`+T2[2];items.push(T2.slice(1));
  const fillB=E.filter((_,i)=>A.cnt[i]===0&&B.cnt[i]>0),fillA=E.filter((_,i)=>B.cnt[i]===0&&A.cnt[i]>0);score+=Math.min(12,(fillA.length+fillB.length)*4);
